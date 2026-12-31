@@ -1,0 +1,15 @@
+# The org's shared checks (bounded-systems/.github, repo-standard.yml), run on
+# every pull request. There is no test lane: this repository has no tests, so a
+# green result here says nothing about the gate script in action.yml.
+name: standard
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  standard:
+    uses: bounded-systems/.github/.github/workflows/repo-standard.yml@21f1ec31c7bfb22edecf1dabb76591a1527067af
+    with:
+      security: true
